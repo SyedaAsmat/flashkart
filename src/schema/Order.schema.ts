@@ -11,22 +11,34 @@ export const Order = new EntitySchema<any>( {
         },
         cartId: {
             type: Number,
-            foreignKey: {
-                target: 'cart',
-            }
+            nullable: false
         },
         userId: {
             type: Number,
-            foreignKey: {
-                target: 'user'
-            }
+            nullable: false
+        },
+        reservationId: {
+            type: Number,
+            nullable: true,
         },
         amount: {
-            type: Number,
+            type: "decimal",    
+            precision: 12,
+            scale: 2,
+            nullable: false,
         },
         status: {
+            type: String,
             enum: ['ACTIVE', 'INACTIVE'],
-            type: String
+            default: 'ACTIVE',     
+            nullable: false,
+        },
+        idemKey: {
+            name: "idem_key",
+            type: "varchar",
+            length: 100,
+            unique: true,
+            nullable: false,
         },
         createdAt: {
             name: "created_at",
@@ -38,5 +50,21 @@ export const Order = new EntitySchema<any>( {
             type: "timestamp with time zone",
             updateDate: true,
         } as EntitySchemaColumnOptions,
-    }
+    },
+    foreignKeys: [
+        {
+            name: "FK_ORDER_CART",
+            target: "cart",
+            columnNames: ["cartId"],
+            referencedColumnNames: ["id"],
+            onDelete: "RESTRICT",
+        },
+        {
+            name: "FK_ORDER_USER",
+            target: "user",
+            columnNames: ["userId"],
+            referencedColumnNames: ["id"],
+            onDelete: "RESTRICT",
+        },
+    ],
 });

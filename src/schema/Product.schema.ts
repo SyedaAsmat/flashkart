@@ -13,27 +13,46 @@ export const Product = new EntitySchema<any>( {
         },
         name: {
             type: String,
+            nullable: false,
         },
         price: {
-            type: Number,
+            type: "decimal", 
+            precision: 12,
+            scale: 2,
+            nullable: false,
         },
         skuId: {
+            name: "sku_id",
+            type: "varchar",
+            length: 50,
+            unique: true,
+            nullable: false,
+        },
+        reserved: {
             type: Number,
-            generated: true,
+            default: 0,
+            nullable: false
         },
         quantity: {
-            type: Number
+            type: Number,
+            default: 0,
+            nullable: false
         },
         available: {
-            type: Number
+            type: Number,
+            default: 0,
+            nullable: false
         },
         sold: {
             type: Number,
+            default: 0,
+            nullable: false 
         },
         status: {
             type: String,
             enum: ["ACTIVE", "INACTIVE"],
-            default: "active",
+            default: "ACTIVE",
+            nullable: false,
         },
         createdAt: {
             name: "created_at",

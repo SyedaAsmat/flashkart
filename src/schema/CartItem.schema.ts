@@ -11,22 +11,32 @@ export const CartItem = new EntitySchema<any>({
         },
         cartId: {
             type: Number,
-            foreignKey: {
-                target: 'cart',
-            }
+            nullable: false,
         },
         productId: {
             type: Number,
-            foreignKey: {
-                target: 'product',
-            }
+            nullable: false
         },
         unitPrice: {
+            type: "decimal",
+            precision: 10,
+            scale: 2,
+            nullable: false
+        },
+        quantity: {
             type: Number,
+            nullable: false
         },
         status: {
             type: String,
-            enum: ['ACTIVE', 'INACTIVE']
+            enum: ['ACTIVE', 'INACTIVE'],
+            default: 'ACTIVE',
+            nullable: false
+        },
+        expiresAt: {
+            name: "expires_at",
+            type: "timestamp with time zone",
+            nullable: true
         },
         createdAt: {
             name: "created_at",
@@ -38,5 +48,21 @@ export const CartItem = new EntitySchema<any>({
             type: "timestamp with time zone",
             updateDate: true,
         } as EntitySchemaColumnOptions,
-    }
+    },
+    foreignKeys: [
+        {
+            name: "FK_CART_ITEM_CART",
+            target: "cart",
+            columnNames: ["cartId"],
+            referencedColumnNames: ["id"],
+            onDelete: "CASCADE",
+        },
+        {
+            name: "FK_CART_ITEM_PRODUCT",
+            target: "product",
+            columnNames: ["productId"],
+            referencedColumnNames: ["id"],
+            onDelete: "RESTRICT",
+        },
+    ],
 })

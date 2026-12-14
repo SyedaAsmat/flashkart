@@ -11,6 +11,8 @@ export const User = new EntitySchema<any>({
         },
         email: {
             type: String,
+            unique: true, 
+            nullable: false,
         },
         createdAt: {
             name: "created_at",

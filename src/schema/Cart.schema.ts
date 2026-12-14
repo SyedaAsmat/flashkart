@@ -8,23 +8,32 @@ export const Cart = new EntitySchema<any>({
         id: {
             type: Number,
             primary: true,
-            generated: true,
+            generated: 'increment',
         },
         userId: {
             type: Number,
-            foreignKey: {
-                target: 'user',
-            }
+            nullable: false
         },
         createdAt: {
             name: "created_at",
-            type: "timestamp with time zone",
+            type: "timestamptz",
             createDate: true,
+            nullable: false
         } as EntitySchemaColumnOptions,
         updatedAt: {
             name: "updated_at",
-            type: "timestamp with time zone",
+            type: "timestamptz",
             updateDate: true,
+            nullable: false
         } as EntitySchemaColumnOptions,
-    }
+    }, 
+    foreignKeys: [
+        {
+            name: "FK_CART_USER",
+            target: "user",
+            columnNames: ["userId"],
+            referencedColumnNames: ["id"],
+            onDelete: "CASCADE",
+        }
+    ]
 });
